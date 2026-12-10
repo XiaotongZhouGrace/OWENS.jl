@@ -1,0 +1,543 @@
+
+ **************************************************************************************************
+ AeroDyn-Inflow library
+
+ Copyright (C) 2024 National Renewable Energy Laboratory
+ Copyright (C) 2024 Envision Energy USA LTD
+
+ This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.
+ See the "LICENSE" file distributed with this software for details.
+ **************************************************************************************************
+
+ AeroDyn-Inflow library-v2.5.0-3490-g24c05a74
+ Compile Info:
+  - Compiler: GCC version 12.0.1 20220219 (experimental)
+  - Architecture: 64 bit
+  - Precision: double
+  - OpenMP: No
+  - Date: Nov  4 2024
+  - Time: 12:46:16
+ Execution Info:
+  - Date: 12/08/2026
+  - Time: 23:16:50+1100
+
+ Running ADI.
+ Running AeroDyn.
+ Running OLAF.
+  - Directory:         /private/tmp/owens-snl34m-runs.gSEyrc/h-vawt
+  - RootName:          /private/tmp/owens-snl34m-runs.gSEyrc/h-vawt/SNL34m.
+  - Reading advanced options for OLAF:
+ [WARN] Line ignored: "VERT2"   DEFAULT      -10       30.   400     5.      5.     1     5.136    15.136  100
+  - OLAF regularization parameters (for wing 1):
+    WingReg (min/max) :   4.6556  4.6556
+    WakeReg (min/max) :   4.6556  4.6556
+    k = alpha delta nu:   0.0368
+ Running InflowWind.
+ Profile coordinates missing, using dummy coordinates for blade surface VTK outputs
+
+ ADI_C_Binding: ADI_C_Init:ADI_Init:AD_Init:AD_SetInitOut:Airfoil files do not contain the same
+ number of x-y coordinates.
+ ADI_C_Init:ADI_Init:AD_Init:AD_SetInitOut:Airfoil files do not contain the same number of x-y
+ coordinates.
+
+sh: mkdir: command not found
+ [INFO] FVW: Update States: reevaluation at the same starting time.  This will not print on
+ subsequent occurences.
+ [WARN] Check the simulation, some vortices were found below the ground:            4
+ [WARN] Check the simulation, some vortices were found below the ground:            4
+ [WARN] Check the simulation, some vortices were found below the ground:            4
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            6
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            7
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:            8
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:           11
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:            9
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           10
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:           13
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           15
+ [WARN] Check the simulation, some vortices were found below the ground:           15
+ [WARN] Check the simulation, some vortices were found below the ground:           15
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           14
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           12
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           21
+ [WARN] Check the simulation, some vortices were found below the ground:           21
+ [WARN] Check the simulation, some vortices were found below the ground:           21
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           24
+ [WARN] Check the simulation, some vortices were found below the ground:           24
+ [WARN] Check the simulation, some vortices were found below the ground:           24
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           16
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           15
+ [WARN] Check the simulation, some vortices were found below the ground:           15
+ [WARN] Check the simulation, some vortices were found below the ground:           15
+ [WARN] Check the simulation, some vortices were found below the ground:           23
+ [WARN] Check the simulation, some vortices were found below the ground:           23
+ [WARN] Check the simulation, some vortices were found below the ground:           23
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           18
+ [WARN] Check the simulation, some vortices were found below the ground:           21
+ [WARN] Check the simulation, some vortices were found below the ground:           21
+ [WARN] Check the simulation, some vortices were found below the ground:           21
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           24
+ [WARN] Check the simulation, some vortices were found below the ground:           24
+ [WARN] Check the simulation, some vortices were found below the ground:           24
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           23
+ [WARN] Check the simulation, some vortices were found below the ground:           23
+ [WARN] Check the simulation, some vortices were found below the ground:           23
+┌ Warning: The old combined yaml file is being depreciated in favor of the windio yaml and the modelingoptions format
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/core/ModelingOptions.jl:217
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Error status 1: ADI_C_Init:ADI_Init:AD_Init:AD_SetInitOut:Airfoil files do not contain the same number of x-y coordinates.
+│ ADI_C_Init:ADI_Init:AD_Init:AD_SetInitOut:Airfoil files do not contain the same number of x-y coordinates.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+└ @ OWENSOpenFASTWrappers ~/.julia/packages/OWENSOpenFASTWrappers/UtmZT/src/aerodyn.jl:560
+┌ Warning: Not using the componetized model is being depreciated, please consider updating to return_componentized=true
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/preprocessing/SetupTurbine.jl:358
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+100.0%┣█████████████████████████████████████████████┫ 99/99 [00:23<00:00, 4it/s]
+┌ Warning: extractSF is being depreciated in favor of safetyfactor_fatigue, which uses the componetized workflow
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:1051
+LoadError: OverflowError: Extrapolating on akima spline results in undefined solutions minimum(xpt)<minimum(x) -8.399766688085799e9<0.0 or maximum(xpt)>maximum(x) 5.2086291672445526e10>1.0e18
+Stacktrace:
+  [1] safeakima(x::Vector{Float64}, y::Vector{Float64}, xpt::Vector{Float64}; extrapolate::Bool)
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/core/utilities.jl:220
+  [2] safeakima(x::Vector{Float64}, y::Vector{Float64}, xpt::Vector{Float64})
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/core/utilities.jl:215
+  [3] fatigue_damage(stress::Vector{Float64}, sn_stress::Vector{Float64}, sn_log_cycles::Vector{Float64}, ultimate_strength::Float64; nbins_amplitude::Int64, nbins_mean::Nothing, mean_correction::Bool, wohler_exp::Int64, equiv_cycles::Int64)
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:675
+  [4] fatigue_damage(stress::Vector{Float64}, sn_stress::Vector{Float64}, sn_log_cycles::Vector{Float64}, ultimate_strength::Float64)
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:634
+  [5] calcSF(total_t::Float64, stress::Array{Float64, 4}, SF_ult::Array{Float64, 3}, SF_buck::Array{Float64, 3}, lencomposites_span::Int64, plyprops::OWENS.plyproperties, precompinput::Vector{OWENSPreComp.Input}, precompoutput::Vector{OWENSPreComp.Output}, lam_in::Matrix{Composites.Laminate}, eps_x::Matrix{Float64}, eps_z::Matrix{Float64}, eps_y::Matrix{Float64}, kappa_x::Matrix{Float64}, kappa_y::Matrix{Float64}, kappa_z::Matrix{Float64}, numadIn::OWENS.NuMad; failmethod::String, CLT::Bool, upper::Bool, layer::Int64, calculate_fatigue::Bool)
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:619
+  [6] calcSF
+    @ ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:410 [inlined]
+  [7] extractSF(bld_precompinput::Vector{OWENSPreComp.Input}, bld_precompoutput::Vector{OWENSPreComp.Output}, plyprops_bld::OWENS.plyproperties, numadIn_bld::OWENS.NuMad, lam_U_bld::Matrix{Composites.Laminate}, lam_L_bld::Matrix{Composites.Laminate}, twr_precompinput::Vector{OWENSPreComp.Input}, twr_precompoutput::Vector{OWENSPreComp.Output}, plyprops_twr::OWENS.plyproperties, numadIn_twr::OWENS.NuMad, lam_U_twr::Matrix{Composites.Laminate}, lam_L_twr::Matrix{Composites.Laminate}, mymesh::OWENSFEA.Mesh{Float64}, myel::OWENSFEA.El, myort::OWENSFEA.Ort{Float64}, Nbld::Int64, epsilon_x_hist_ps::Array{Float64, 3}, kappa_y_hist_ps::Array{Float64, 3}, kappa_z_hist_ps::Array{Float64, 3}, epsilon_z_hist_ps::Array{Float64, 3}, kappa_x_hist_ps::Array{Float64, 3}, epsilon_y_hist_ps::Array{Float64, 3}; epsilon_x_hist_1::Nothing, kappa_y_hist_1::Nothing, kappa_z_hist_1::Nothing, epsilon_z_hist_1::Nothing, kappa_x_hist_1::Nothing, epsilon_y_hist_1::Nothing, verbosity::Int64, usestationBld::Int64, usestationStrut::Int64, composite_station_idx_U_strut::Vector{Int64}, composite_station_name_U_strut::Vector{String}, composite_station_idx_L_strut::Vector{Int64}, composite_station_name_L_strut::Vector{String}, composite_station_idx_U_bld::Vector{Int64}, composite_station_name_U_bld::Vector{String}, composite_station_idx_L_bld::Vector{Int64}, composite_station_name_L_bld::Vector{String}, Twr_LE_U_idx::Int64, Twr_LE_L_idx::Int64, throwawayTimeSteps::Int64, delta_t::Float64, AD15bldNdIdxRng::Matrix{Int64}, AD15bldElIdxRng::Matrix{Int64}, strut_precompoutput::Vector{Any}, strut_precompinput::Vector{Any}, plyprops_strut::Vector{Any}, numadIn_strut::Vector{Any}, lam_U_strut::Vector{Any}, lam_L_strut::Vector{Any}, calculate_fatigue::Bool)
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:1277
+  [8] kwcall(::@NamedTuple{verbosity::Int64, composite_station_idx_U_strut::Vector{Int64}, composite_station_name_U_strut::Vector{String}, composite_station_idx_L_strut::Vector{Int64}, composite_station_name_L_strut::Vector{String}, composite_station_idx_U_bld::Vector{Int64}, composite_station_name_U_bld::Vector{String}, composite_station_idx_L_bld::Vector{Int64}, composite_station_name_L_bld::Vector{String}, Twr_LE_U_idx::Int64, Twr_LE_L_idx::Int64, AD15bldNdIdxRng::Matrix{Int64}, AD15bldElIdxRng::Matrix{Int64}, strut_precompoutput::Vector{Any}, strut_precompinput::Vector{Any}, plyprops_strut::Vector{Any}, numadIn_strut::Vector{Any}, lam_U_strut::Vector{Any}, lam_L_strut::Vector{Any}}, ::typeof(OWENS.extractSF), bld_precompinput::Vector{OWENSPreComp.Input}, bld_precompoutput::Vector{OWENSPreComp.Output}, plyprops_bld::OWENS.plyproperties, numadIn_bld::OWENS.NuMad, lam_U_bld::Matrix{Composites.Laminate}, lam_L_bld::Matrix{Composites.Laminate}, twr_precompinput::Vector{OWENSPreComp.Input}, twr_precompoutput::Vector{OWENSPreComp.Output}, plyprops_twr::OWENS.plyproperties, numadIn_twr::OWENS.NuMad, lam_U_twr::Matrix{Composites.Laminate}, lam_L_twr::Matrix{Composites.Laminate}, mymesh::OWENSFEA.Mesh{Float64}, myel::OWENSFEA.El, myort::OWENSFEA.Ort{Float64}, Nbld::Int64, epsilon_x_hist_ps::Array{Float64, 3}, kappa_y_hist_ps::Array{Float64, 3}, kappa_z_hist_ps::Array{Float64, 3}, epsilon_z_hist_ps::Array{Float64, 3}, kappa_x_hist_ps::Array{Float64, 3}, epsilon_y_hist_ps::Array{Float64, 3})
+    @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:996
+  [9] top-level scope
+    @ /private/tmp/owens-snl34m-runs.gSEyrc/h-vawt/Example34mHVAWTConfiguration.jl:381
+ [10] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [11] top-level scope
+    @ /private/tmp/owens-snl34m-runs.gSEyrc/h-vawt/entry.jl:9
+ [12] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [13] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [14] _start()
+    @ Base ./client.jl:577
+in expression starting at /private/tmp/owens-snl34m-runs.gSEyrc/h-vawt/Example34mHVAWTConfiguration.jl:381
+
+This program is running OWENS.jl, the Offshore/Onshore Wind/Water Energy Simulator for turbine type devices
+
+Copyright 2013-2025
+National Technology & Engineering Solutions of Sandia, LLC (NTESS). 
+Under the terms of Contract DE-NA0003525 with NTESS, 
+the U.S. Government retains certain rights in this software.
+
+Licensed under the LGPL GNU LESSER GENERAL PUBLIC LICENSE V3.0 License;
+you may not use this file except in compliance with the License.
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Opening AeroDyn-Inflow library at: /Users/grace/.julia/artifacts/a800771845dbffd8b132ec45e33d17ceb75c69ac/lib/libaerodyn_inflow_c_binding.dylib
+Tower-top node used for boundary conditions: 14
+here
+running steady
+Nonlinear iteration successful for loadstep (1.0)  Nonlinear static analysis complete.
+running unsteady
+Running in forced starting mode.
+
+Simulation Complete.
+here
+exp_std_flap 3.203192053872327
+exp_mean_flap -47.09243417735948
+sim_std_flap 16.341875020071406
+sim_mean_flap -74.2802240059437
+exp_std_lag 1.6221086130870692
+exp_mean_lag -1.4623560623460412
+sim_std_lag 2.6112160055411326
+sim_mean_lag 0.6415215318325775
+ [WARN] Check the simulation, some vortices were found below the ground:           20
+ [WARN] Check the simulation, some vortices were found below the ground:           20
+ [WARN] Check the simulation, some vortices were found below the ground:           20
+ [WARN] Check the simulation, some vortices were found below the ground:           28
+ [WARN] Check the simulation, some vortices were found below the ground:           28
+ [WARN] Check the simulation, some vortices were found below the ground:           28
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           19
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           22
+ [WARN] Check the simulation, some vortices were found below the ground:           27
+ [WARN] Check the simulation, some vortices were found below the ground:           27
+ [WARN] Check the simulation, some vortices were found below the ground:           27
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ [WARN] Check the simulation, some vortices were found below the ground:           17
+ >>> FINAL WRITE

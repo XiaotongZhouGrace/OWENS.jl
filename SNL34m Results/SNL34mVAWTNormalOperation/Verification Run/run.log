@@ -1,0 +1,1012 @@
+┌ Warning: The old combined yaml file is being depreciated in favor of the windio yaml and the modelingoptions format
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/core/ModelingOptions.jl:217
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Data for SN curve control points not found in material file columns 23:28 for stress in Mpa, 29:33 for cycles in log10
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/io/fileio.jl:747
+┌ Warning: Not using the componetized model is being depreciated, please consider updating to return_componentized=true
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/preprocessing/SetupTurbine.jl:358
+┌ Warning: Experimental comparison data unavailable
+│   filepath = "/tmp/owens-snl34m-port.JkuZgQ/examples/SNL34m/data/SAND-91-2228_Data/3.6.csv"
+└ @ Main /tmp/owens-snl34m-port.JkuZgQ/examples/SNL34m/SNL34mVAWTNormalOperation.jl:214
+┌ Warning: Experimental comparison data unavailable
+│   filepath = "/tmp/owens-snl34m-port.JkuZgQ/examples/SNL34m/data/SAND-91-2228_Data/3.7.csv"
+└ @ Main /tmp/owens-snl34m-port.JkuZgQ/examples/SNL34m/SNL34mVAWTNormalOperation.jl:214
+┌ Warning: Experimental comparison data unavailable
+│   filepath = "/tmp/owens-snl34m-port.JkuZgQ/examples/SNL34m/data/SAND-91-2228_Data/3.8.csv"
+└ @ Main /tmp/owens-snl34m-port.JkuZgQ/examples/SNL34m/SNL34mVAWTNormalOperation.jl:214
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+┌ Warning: extractSF is being depreciated in favor of safetyfactor_fatigue, which uses the componetized workflow
+└ @ OWENS ~/App Documents/Julia/OWENS.jl/src/postprocess/PostProcessing.jl:1051
+
+This program is running OWENS.jl, the Offshore/Onshore Wind/Water Energy Simulator for turbine type devices
+
+Copyright 2013-2025
+National Technology & Engineering Solutions of Sandia, LLC (NTESS). 
+Under the terms of Contract DE-NA0003525 with NTESS, 
+the U.S. Government retains certain rights in this software.
+
+Licensed under the LGPL GNU LESSER GENERAL PUBLIC LICENSE V3.0 License;
+you may not use this file except in compliance with the License.
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+1 of 20
+2 of 20
+3 of 20
+4 of 20
+5 of 20
+6 of 20
+7 of 20
+8 of 20
+9 of 20
+10 of 20
+11 of 20
+12 of 20
+13 of 20
+14 of 20
+15 of 20
+16 of 20
+17 of 20
+18 of 20
+19 of 20
+20 of 20
+here
+running steady
+Nonlinear iteration successful for loadstep (1.0)  Nonlinear static analysis complete.
+running unsteady
+Running in forced starting mode.
+
+Simulation Complete.
+here
+exp_std_flap 3.203192053872327
+exp_mean_flap -47.09243417735948
+sim_std_flap 4.947547318417428
+sim_mean_flap -49.39524870058224
+exp_std_lag 1.6221086130870692
+exp_mean_lag -1.4623560623460412
+sim_std_lag 1.9411381534478906
+sim_mean_lag -2.0478965343932845
+Composite Ultimate and Buckling Safety Factors
+
+
+UPPER BLADE SURFACE
+Minimum Safety Factor on Surface: 3.835255219752006
+At time 0.006s at composite station 14 of 30 at lam 7 of 12
+Maximum Damage per hr: 125.9638016417358
+At composite station 24 of 30 at lam 3 of 12
+
+
+LOWER BLADE SURFACE
+Minimum Safety Factor on Surface: 2.3570625950312496
+At time 0.006s at composite station 26 of 30 at lam 6 of 12
+Maximum Damage per hr: 113.62714065919228
+At composite station 2 of 30 at lam 12 of 12
+Composite Ultimate and Buckling Safety Factors
+
+
+UPPER STRUT SURFACE 1
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+
+
+LOWER STRUT SURFACE 1
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+Composite Ultimate and Buckling Safety Factors
+
+
+UPPER STRUT SURFACE 2
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+
+
+LOWER STRUT SURFACE 2
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+Composite Ultimate and Buckling Safety Factors
+
+
+UPPER STRUT SURFACE 3
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+
+
+LOWER STRUT SURFACE 3
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+Composite Ultimate and Buckling Safety Factors
+
+
+UPPER STRUT SURFACE 4
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+
+
+LOWER STRUT SURFACE 4
+Minimum Safety Factor on Surface: 0.0
+At time 0.001s at composite station 1 of 2 at lam 1 of 12
+Maximum Damage per hr: NaN
+At composite station 1 of 2 at lam 1 of 12
+
+
+UPPER TOWER
+
+Minimum Safety Factor on tower Surface: 19.87714576013662
+At time 0.013000000000000001s at composite station 11 of 11 at lam 1 of 1
+Maximum Damage per hr: 82.46083921770126
+At composite station 7 of 11 at lam 1 of 1
+
+
+Lower TOWER
+
+Minimum Safety Factor on tower Surface: 15.522157210042597
+At time 0.013000000000000001s at composite station 11 of 11 at lam 1 of 1
+Maximum Damage per hr: 112.3285447610849
+At composite station 6 of 11 at lam 1 of 1
+Preparing VTK time-domain fields
