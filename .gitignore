@@ -37,3 +37,6 @@ examples/airfoils/NACA_0018_decreasing_aoa.dat
 examples/airfoils/NACA_0018_increasing_aoa.dat
 examples/airfoils/S8038_top_symmetric.csv
 examples/airfoils/S8038_top_symmetric.dat
+
+# Generated SNL34m example results
+/SNL34m Results/

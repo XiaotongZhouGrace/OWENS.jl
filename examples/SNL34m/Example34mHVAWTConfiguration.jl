@@ -7,8 +7,7 @@ import DelimitedFiles
 using Statistics:mean
 using Statistics
 
-import PyPlot
-PyPlot.pygui(true)
+include(joinpath(@__DIR__, "example_outputs.jl"))
 PyPlot.rc("figure", figsize=(4.5, 3))
 PyPlot.rc("font", size=10.0)
 PyPlot.rc("lines", linewidth=1.5)
@@ -21,7 +20,8 @@ PyPlot.rc("figure",max_open_warning=500)
 plot_cycle=["#348ABD", "#A60628", "#009E73", "#7A68A6", "#D55E00", "#CC79A7"]
 
 # function runprofilefunction()
-path = runpath = splitdir(@__FILE__)[1]
+path = splitdir(@__FILE__)[1]
+output_dir = snl34m_example_results(@__FILE__)
 
 # Inp = OWENS.MasterInput("$path/SNL34m_Inputs.yml")
 Inp = OWENS.MasterInput("$path/SNL34m_InputsAeroDyn.yml")
@@ -69,7 +69,18 @@ adi_lib = Inp.adi_lib
 if adi_lib == "nothing"
     adi_lib = nothing
 end
-adi_rootname = "$(path)$(Inp.adi_rootname)"
+# AeroDyn writes generated inputs and wake output beside the run files.
+aerodyn_dir = mktempdir(output_dir; prefix="aerodyn-", cleanup=false)
+run_airfoil_dir = joinpath(aerodyn_dir, "airfoils")
+cp(joinpath(path, "airfoils"), run_airfoil_dir)
+# An optional directory can override individual AeroDyn polars for diagnostic runs.
+if haskey(ENV, "OWENS_SNL34M_AD_AIRFOILS")
+    for polar in readdir(ENV["OWENS_SNL34M_AD_AIRFOILS"]; join=true)
+        isfile(polar) && cp(polar, joinpath(run_airfoil_dir, basename(polar)); force=true)
+    end
+end
+mkpath(joinpath(aerodyn_dir, "vtk-ADI"))
+adi_rootname = joinpath(aerodyn_dir, basename(Inp.adi_rootname))
 
 ##############################################
 # Setup
@@ -81,9 +92,9 @@ SNL34m_5_3_Torque = DelimitedFiles.readdlm("$(path)/data/SAND-91-2228_Data/5.3_T
 
 
 new_t = LinRange(SNL34m_5_3_RPM[1,1],SNL34m_5_3_RPM[end,1],100)
-new_RPM = safeakima(SNL34m_5_3_RPM[:,1],SNL34m_5_3_RPM[:,2],new_t)
+new_RPM = OWENS.safeakima(SNL34m_5_3_RPM[:,1],SNL34m_5_3_RPM[:,2],new_t)
 
-Vinf_spec = safeakima(SNL34m_5_3_Vinf[:,1],SNL34m_5_3_Vinf[:,2],new_t)
+Vinf_spec = OWENS.safeakima(SNL34m_5_3_Vinf[:,1],SNL34m_5_3_Vinf[:,2],new_t)
 
 offsetTime = 20.0 # seconds
 tocp = [0.0;new_t.+offsetTime; 1e6]
@@ -99,7 +110,7 @@ controlpts = [3.6479257474344826, 6.226656883619295, 9.082267631309085, 11.44933
 z_shape1 = collect(LinRange(0,41.9,length(controlpts)+2))
 x_shape1 = [0.0;controlpts;0.0]
 z_shape = collect(LinRange(0,41.9,60))
-x_shape = safeakima(z_shape1,x_shape1,z_shape)#[0.0,1.7760245854312287, 5.597183088188207, 8.807794161662574, 11.329376903432605, 13.359580331518579, 14.833606099357858, 15.945156349709, 16.679839160110422, 17.06449826588358, 17.10416552269884, 16.760632435904647, 16.05982913536134, 15.02659565585254, 13.660910465851046, 11.913532434360155, 9.832615229216344, 7.421713825584581, 4.447602800040282, 0.0]
+x_shape = OWENS.safeakima(z_shape1,x_shape1,z_shape)#[0.0,1.7760245854312287, 5.597183088188207, 8.807794161662574, 11.329376903432605, 13.359580331518579, 14.833606099357858, 15.945156349709, 16.679839160110422, 17.06449826588358, 17.10416552269884, 16.760632435904647, 16.05982913536134, 15.02659565585254, 13.660910465851046, 11.913532434360155, 9.832615229216344, 7.421713825584581, 4.447602800040282, 0.0]
 toweroffset = 4.3953443986241725
 SNL34_unit_xz = [x_shape;;z_shape]
 SNL34x = SNL34_unit_xz[:,1]./maximum(SNL34_unit_xz[:,1])
@@ -116,7 +127,7 @@ bld_precompoutput,plyprops_bld,numadIn_bld,lam_U_bld,lam_L_bld,
 twr_precompinput,twr_precompoutput,plyprops_twr,numadIn_twr,lam_U_twr,lam_L_twr,aeroForces,deformAero,
 mass_breakout_blds,mass_breakout_twr,system, assembly, sections,AD15bldNdIdxRng, AD15bldElIdxRng,
 custom_mesh_outputs, stiff_array, mass_array, strut_precompinput, strut_precompoutput,
-plyprops_strut, numadIn_strut, lam_U_strut, lam_L_strut = OWENS.setupOWENS(OWENSAero,path;
+plyprops_strut, numadIn_strut, lam_U_strut, lam_L_strut = OWENS.setupOWENS(OWENSAero,aerodyn_dir;
     rho,
     Nslices,
     ntheta,
@@ -127,6 +138,7 @@ plyprops_strut, numadIn_strut, lam_U_strut, lam_L_strut = OWENS.setupOWENS(OWENS
     H = Blade_Height,
     R = Blade_Radius,
     shapeZ,
+    shapeY = zeros(length(shapeZ)),
     shapeX,
     ifw,
     delta_t,
@@ -157,7 +169,7 @@ plyprops_strut, numadIn_strut, lam_U_strut, lam_L_strut = OWENS.setupOWENS(OWENS
     angularOffset = pi/2,
     meshtype = turbineType)
 
-top_idx = 23#Int(myjoint[7,2])
+top_idx = Int(mymesh.structuralNodeNumbers[1, 1]) - 1
 pBC = [1 1 0
 1 2 0
 1 3 0
@@ -236,8 +248,8 @@ bld1start = Int(mymesh.structuralNodeNumbers[1,1])
 bld1end = Int(mymesh.structuralNodeNumbers[1,end])
 spanpos = [0.0;cumsum(sqrt.(diff(mymesh.x[bld1start:bld1end]).^2 .+ diff(mymesh.z[bld1start:bld1end]).^2))]
 spanposmid = cumsum(diff(spanpos))
-thickness = safeakima(numadIn_bld.span,thickness_precomp_flap,spanposmid)
-thickness_lag = safeakima(numadIn_bld.span,thickness_precomp_lag,spanposmid)
+thickness = OWENS.safeakima(numadIn_bld.span,thickness_precomp_flap,spanposmid)
+thickness_lag = OWENS.safeakima(numadIn_bld.span,thickness_precomp_lag,spanposmid)
 
 flatwise_stress1grav = (kappa_y_grav[1,end-1,2:end].* thickness .+ 0*eps_x_grav[1,end-1,2:end]) .* Ealuminum
 flatwise_stress2grav = (kappa_y_grav[2,end-1,1:end-1].* thickness .+ 0*eps_x_grav[2,end-1,1:end-1]) .* Ealuminum
@@ -254,7 +266,7 @@ feamodel.analysisType = "ROM"
 inputs.analysisType = "ROM"
 
 eps_x,eps_z,eps_y,kappa_x,kappa_y,kappa_z,t,FReactionHist,omegaHist,genTorque,torqueDriveShaft,aziHist,uHist,epsilon_x_hist,epsilon_y_hist,epsilon_z_hist,kappa_x_hist,kappa_y_hist,kappa_z_hist = OWENS.run34m(inputs,feamodel,mymesh,myel,
-aeroForces,deformAero;steady=false,system,assembly,VTKFilename="$path/vtk/NormalOperation")
+aeroForces,deformAero;steady=false,system,assembly,VTKFilename="$output_dir/vtk/NormalOperation")
 
 # Get stress and "zero" out the loads from the initial 0-RPM
 flatwise_stress1 = zeros(length(eps_x[1,:,1]),length(eps_x[1,1,1:end-1]))
@@ -376,6 +388,8 @@ PyPlot.legend()#loc = (0.06,1.0),ncol=2)
 #### Ultimate Failure #####
 ##########################################
 
+save_snl34m_figures(output_dir)
+
 massOwens,stress_U,SF_ult_U,SF_buck_U,stress_L,SF_ult_L,SF_buck_L,stress_TU,SF_ult_TU,
 SF_buck_TU,stress_TL,SF_ult_TL,SF_buck_TL,topstrainout_blade_U,topstrainout_blade_L,
 topstrainout_tower_U,topstrainout_tower_L = OWENS.extractSF(bld_precompinput,
@@ -471,5 +485,5 @@ for it = 1:length(t)
 end
 
 azi=aziHist#./aziHist*1e-6
-VTKsaveName = "$path/vtk/SNL34mVAWTNormalOperation"
+VTKsaveName = "$output_dir/vtk/SNL34mVAWTNormalOperation"
 OWENS.OWENSFEA_VTK(VTKsaveName,t,uHist,system,assembly,sections;scaling=1,azi,userPointNames,userPointData)

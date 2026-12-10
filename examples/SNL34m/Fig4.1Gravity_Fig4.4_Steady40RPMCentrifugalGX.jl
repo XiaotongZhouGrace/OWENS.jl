@@ -1,7 +1,7 @@
 using Statistics:mean
 using Test
 import HDF5
-import PyPlot
+include(joinpath(@__DIR__, "example_outputs.jl"))
 import DelimitedFiles
 import QuadGK
 import FLOWMath
@@ -9,12 +9,12 @@ import OWENSFEA
 import Composites
 import OWENS
 import OWENSAero
-import RollingFunctions
 import GXBeam
 
 steady = false
 
 path = splitdir(@__FILE__)[1]
+output_dir = snl34m_example_results(@__FILE__)
 
 t_offset = 5.0 #sec
 
@@ -57,7 +57,7 @@ controlpts = [3.6479257474344826, 6.226656883619295, 9.082267631309085, 11.44933
 z_shape1 = collect(LinRange(0,41.9,length(controlpts)+2))
 x_shape1 = [0.0;controlpts;0.0]
 z_shape = collect(LinRange(0,41.9,60))
-x_shape = safeakima(z_shape1,x_shape1,z_shape)#[0.0,1.7760245854312287, 5.597183088188207, 8.807794161662574, 11.329376903432605, 13.359580331518579, 14.833606099357858, 15.945156349709, 16.679839160110422, 17.06449826588358, 17.10416552269884, 16.760632435904647, 16.05982913536134, 15.02659565585254, 13.660910465851046, 11.913532434360155, 9.832615229216344, 7.421713825584581, 4.447602800040282, 0.0]
+x_shape = OWENS.safeakima(z_shape1,x_shape1,z_shape)#[0.0,1.7760245854312287, 5.597183088188207, 8.807794161662574, 11.329376903432605, 13.359580331518579, 14.833606099357858, 15.945156349709, 16.679839160110422, 17.06449826588358, 17.10416552269884, 16.760632435904647, 16.05982913536134, 15.02659565585254, 13.660910465851046, 11.913532434360155, 9.832615229216344, 7.421713825584581, 4.447602800040282, 0.0]
 toweroffset = 4.3953443986241725
 SNL34_unit_xz = [x_shape;;z_shape]
 SNL34x = SNL34_unit_xz[:,1]./maximum(SNL34_unit_xz[:,1])
@@ -81,6 +81,7 @@ mass_breakout_blds,mass_breakout_twr,system, assembly, sections,AD15bldNdIdxRng,
     H = Blade_Height,
     R = Blade_Radius,
     shapeZ,
+    shapeY = zeros(length(shapeZ)),
     shapeX,
     ifw,
     delta_t,
@@ -130,8 +131,8 @@ bld1start = Int(mymesh.structuralNodeNumbers[1,1])
 bld1end = Int(mymesh.structuralNodeNumbers[1,end])
 spanpos = [0.0;cumsum(sqrt.(diff(mymesh.x[bld1start:bld1end]).^2 .+ diff(mymesh.z[bld1start:bld1end]).^2))]
 spanposmid = cumsum(diff(spanpos))
-thickness = safeakima(numadIn_bld.span,thickness_precomp_flap,spanposmid)
-thickness_lag = safeakima(numadIn_bld.span,thickness_precomp_lag,spanposmid)
+thickness = OWENS.safeakima(numadIn_bld.span,thickness_precomp_flap,spanposmid)
+thickness_lag = OWENS.safeakima(numadIn_bld.span,thickness_precomp_lag,spanposmid)
 # thickness = thicknessGX[1:end-1]
 
 PyPlot.figure()
@@ -187,7 +188,7 @@ gravityOn = true,
 # nodalTerms = OWENSFEA.readNodalTerms(;data=[94 "F6" 2 2 1e6;145 "F6" 2 2 1e6]),
 iterationType = "DI")
 
-deformTurb(azi_j;newOmega=0,newVinf=0,bld_x=0,bld_z=0,bld_twist=0) = 0
+deformTurb(azi_j; kwargs...) = 0
 
 eps_xG,eps_zG,eps_yG,kappa_xG,kappa_yG,kappa_zG,t,FReactionHist,OmegaHist,genTorque,
 torqueDriveShaft,aziHist,uHist = OWENS.run34m(model,feamodel,mymesh,myel,
@@ -208,8 +209,6 @@ flatwise_stress2 = (kappa_yG[2,end-1,1:end-1] .* thickness .+ 0*eps_xG[2,end-1,1
 
 edgewise_stress1 = (kappa_zG[1,end-1,2:end] .* thickness .+ 0*eps_xG[1,end-1,2:end]) .* Ealuminum
 
-using PyPlot
-PyPlot.pygui(true)
 PyPlot.close("all")
 PyPlot.rc("figure", figsize=(4.5, 3))
 PyPlot.rc("font", size=10.0)
@@ -313,7 +312,7 @@ for it = 1:length(t)
 end
 
 azi=aziHist#./aziHist*1e-6
-VTKsaveName = "$path/vtk/two_blade"
+VTKsaveName = "$output_dir/vtk/two_blade"
 OWENS.OWENSFEA_VTK(VTKsaveName,t,uHist,system,assembly,sections;scaling=1,azi,userPointNames,userPointData)
 
 ##################################################################
@@ -575,3 +574,4 @@ PyPlot.xlabel("Edgewise Stress (MPa)")
 # PyPlot.legend(loc = (0.06,1.0),ncol=2)
 PyPlot.legend()
 
+save_snl34m_figures(output_dir)

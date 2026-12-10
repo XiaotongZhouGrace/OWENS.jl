@@ -1,5 +1,4 @@
-using PyPlot
-PyPlot.pygui(true)
+include(joinpath(@__DIR__, "example_outputs.jl"))
 using Statistics:mean
 using Statistics
 # close("all")
@@ -13,6 +12,7 @@ import OWENSAero
 # import FFTW
 
 path = splitdir(@__FILE__)[1]
+output_dir = snl34m_example_results(@__FILE__)
 
 PyPlot.rc("figure", figsize=(4.5, 3))
 PyPlot.rc("font", size=10.0)
@@ -277,7 +277,7 @@ feamodel.analysisType = "ROM"
 model.analysisType = "ROM"
 
 eps_x,eps_z,eps_y,kappa_x,kappa_y,kappa_z,t,FReactionHist,omegaHist,genTorque,torqueDriveShaft,aziHist,uHist = OWENS.run34m(model,feamodel,mymesh,myel,
-aeroForces,deformAero;steady=false,system,assembly,VTKFilename="$path/vtk/NormalOperation")
+aeroForces,deformAero;steady=false,system,assembly,VTKFilename="$output_dir/vtk/NormalOperation")
 
 # Get stress and "zero" out the loads from the initial 0-RPM
 flatwise_stress1 = zeros(length(eps_x[1,:,1]),length(eps_x[1,1,1:end-1]))
@@ -390,7 +390,9 @@ PyPlot.legend()#loc = (0.06,1.0),ncol=2)
 ################################################################
 
 # println("Saving VTK time domain files")
-# OWENS.OWENSFEA_VTK("$path/vtk/SNL34m_timedomain",t,uHist,system,assembly,sections;scaling=10)#,azi=aziHist)
+# OWENS.OWENSFEA_VTK("$output_dir/vtk/SNL34m_timedomain",t,uHist,system,assembly,sections;scaling=10)#,azi=aziHist)
 
 # Open Paraview, open animation pane, adjust as desired, export animation (which exports frames)
 # ffmpeg -i Ux.%04d.png -vcodec libx264 -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2" -r 24 -y -an -pix_fmt yuv420p video34m34RPM_Ux.mp4
+
+save_snl34m_figures(output_dir)

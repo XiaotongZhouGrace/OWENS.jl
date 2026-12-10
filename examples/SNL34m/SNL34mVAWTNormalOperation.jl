@@ -7,8 +7,7 @@ import DelimitedFiles
 using Statistics:mean
 using Statistics
 
-import PyPlot
-PyPlot.pygui(true)
+include(joinpath(@__DIR__, "example_outputs.jl"))
 PyPlot.rc("figure", figsize=(4.5, 3))
 PyPlot.rc("font", size=10.0)
 PyPlot.rc("lines", linewidth=1.5)
@@ -22,6 +21,7 @@ plot_cycle=["#348ABD", "#A60628", "#009E73", "#7A68A6", "#D55E00", "#CC79A7"]
 
 # function runprofilefunction()
 path = runpath = splitdir(@__FILE__)[1]
+output_dir = snl34m_example_results(@__FILE__)
 
 Inp = OWENS.MasterInput("$path/SNL34m_Inputs.yml")
 # Inp = OWENS.MasterInput("$path/SNL34m_InputsAeroDyn.yml")
@@ -208,76 +208,69 @@ end
 #### Torque Plot
 ##########################################
 
-SNL34m_3_6_Torque = DelimitedFiles.readdlm("$(path)/data/SAND-91-2228_Data/3.6.csv",',',skipstart = 0)
+function optional_experimental_curve(filename)
+    filepath = joinpath(path, "data", "SAND-91-2228_Data", filename)
+    if !isfile(filepath)
+        @warn "Experimental comparison data unavailable" filepath
+        return nothing
+    end
+    return DelimitedFiles.readdlm(filepath, ',', skipstart=0)
+end
 
-exptorque = SNL34m_3_6_Torque[:,2]
-greyidx = exptorque.<0.25*maximum(exptorque)
-regidx = exptorque.>=0.25*maximum(exptorque)
-torquegrey = exptorque[greyidx]
-torquereg = exptorque[regidx]
-
-Vinfarray = SNL34m_3_6_Torque[:,1]
-Vinfgrey = Vinfarray[greyidx]
-Vinfreg = Vinfarray[regidx]
+experimental_torque = optional_experimental_curve("3.6.csv")
 
 PyPlot.figure()
 PyPlot.plot(Vinfvec,torque./1000,color=plot_cycle[1],label="OWENS Predictions")
 # PyPlot.plot(Vinfvec,torque2./1000,"+",label="DMS Aero Only2")
-# PyPlot.plot(Vinfgrey,torquegrey,".",color="0.5",label="Experimental < 25% Peak")
-# PyPlot.plot(Vinfreg,torquereg,"k.",label="Experimental > 25% Peak")
-PyPlot.plot(Vinfarray,exptorque,"k.",label="VAWT Test Data")
+if experimental_torque !== nothing
+    PyPlot.plot(experimental_torque[:,1], experimental_torque[:,2], "k.", label="VAWT Test Data")
+end
 PyPlot.xlabel("Wind Speed (m/s)")
 PyPlot.ylabel("Torque (kN-m)")
 # PyPlot.grid(linestyle="--")
 PyPlot.xlim([0.0,25.0])
 PyPlot.ylim([-25.0,150.0])
 PyPlot.legend()
-PyPlot.savefig("$(path)/figs/34m_fig3_6.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_fig3_6.pdf",transparent = true)
 
 ##########################################
 #### Power Plot
 ##########################################
 
-SNL34m_3_7_Power = DelimitedFiles.readdlm("$(path)/data/SAND-91-2228_Data/3.7.csv",',',skipstart = 0)
+experimental_power = optional_experimental_curve("3.7.csv")
 
 PyPlot.figure()
 PyPlot.plot(Vinfvec,power./1000,color=plot_cycle[1],label="DMS Aero Only 1")
 # PyPlot.plot(Vinfvec,power2./1000,label="DMS Aero Only 2")
-PyPlot.plot(SNL34m_3_7_Power[:,1],SNL34m_3_7_Power[:,2],"k.",label="Experimental")
+if experimental_power !== nothing
+    PyPlot.plot(experimental_power[:,1], experimental_power[:,2], "k.", label="Experimental")
+end
 PyPlot.xlabel("Wind Speed (m/s)")
 PyPlot.ylabel("Power (kW)")
 PyPlot.xlim([0.0,25.0])
 PyPlot.ylim([-100.0,600.0])
 PyPlot.grid(linestyle="--")
 PyPlot.legend()
-PyPlot.savefig("$(path)/figs/34m_fig3_7.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_fig3_7.pdf",transparent = true)
 
 ##########################################
 #### CP Plot
 ##########################################
 
-TSRvecExpGrey = omega*Blade_Radius./SNL34m_3_6_Torque[greyidx,1]
-windpowerexp = 0.5*rho*SNL34m_3_6_Torque[greyidx,1].^3*RefArea
-Cp2expGrey = SNL34m_3_6_Torque[greyidx,2]*omega*1000.0./windpowerexp
-
-TSRvecExpReg = omega*Blade_Radius./SNL34m_3_6_Torque[regidx,1]
-windpowerexp = 0.5*rho*SNL34m_3_6_Torque[regidx,1].^3*RefArea
-Cp2expReg = SNL34m_3_6_Torque[regidx,2]*omega*1000.0./windpowerexp
-
-SNL34m_3_7_Cp = DelimitedFiles.readdlm("$(path)/data/SAND-91-2228_Data/3.8.csv",',',skipstart = 0)
+experimental_cp = optional_experimental_curve("3.8.csv")
 
 PyPlot.rc("figure.subplot", left=.15, bottom=.17, top=0.9, right=.9)
 PyPlot.figure()
 PyPlot.plot(TSRvec,power./windpower,color=plot_cycle[2],label="Aero Only (DMS)")
-PyPlot.plot(SNL34m_3_7_Cp[:,1],SNL34m_3_7_Cp[:,2]/1000,"ko",label="Exp. From CP Plot")
-# PyPlot.plot(TSRvecExpGrey,Cp2expGrey,".",color="0.5",label="Exp. From Torque < 0.25% Peak Torque")
-# PyPlot.plot(TSRvecExpReg,Cp2expReg,"k.",label="Exp. From Torque > 0.25% Peak Torque")
+if experimental_cp !== nothing
+    PyPlot.plot(experimental_cp[:,1], experimental_cp[:,2]./1000, "ko", label="Experimental")
+end
 PyPlot.xlabel("Tip Speed Ratio")
 PyPlot.ylabel("Power Coefficient")
 PyPlot.xlim([0,13])
 PyPlot.ylim([0,0.8])
 PyPlot.legend()
-PyPlot.savefig("$(path)/figs/34m_fig3_8.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_fig3_8.pdf",transparent = true)
 
 ##########################################
 #### CT Plot
@@ -291,7 +284,7 @@ PyPlot.ylabel("Thrust Coefficient")
 PyPlot.xlim([0,15])
 PyPlot.ylim([0,0.9])
 PyPlot.legend()
-PyPlot.savefig("$(path)/figs/34m_figCT_34RPM.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_figCT_34RPM.pdf",transparent = true)
 
 ##########################################
 ############ AeroElastic #################
@@ -395,7 +388,7 @@ feamodel.analysisType = "ROM"
 inputs.analysisType = "ROM"
 
 eps_x,eps_z,eps_y,kappa_x,kappa_y,kappa_z,t,FReactionHist,omegaHist,genTorque,torqueDriveShaft,aziHist,uHist,epsilon_x_hist,epsilon_y_hist,epsilon_z_hist,kappa_x_hist,kappa_y_hist,kappa_z_hist = OWENS.run34m(inputs,feamodel,mymesh,myel,
-aeroForces,deformAero;steady=false,system,assembly,VTKFilename="$path/vtk/NormalOperation")
+aeroForces,deformAero;steady=false,system,assembly,VTKFilename="$output_dir/vtk/NormalOperation")
 
 # Get stress and "zero" out the loads from the initial 0-RPM
 flatwise_stress1 = zeros(length(eps_x[1,:,1]),length(eps_x[1,1,1:end-1]))
@@ -423,7 +416,7 @@ PyPlot.ylabel("Flapwise Stress (MPa)")
 PyPlot.xlim([0,SNL34m_5_4_FlatwiseStress[end,1]])
 # PyPlot.ylim([-60,0])
 PyPlot.legend(loc = (0.06,1.0),ncol=2)
-PyPlot.savefig("$(path)/figs/34m_fig5_4_NormalOperation_flapwise_Blade2Way.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_fig5_4_NormalOperation_flapwise_Blade2Way.pdf",transparent = true)
 
 println("here")
 exp_std_flap = Statistics.std(SNL34m_5_4_FlatwiseStress[:,2])
@@ -444,7 +437,7 @@ PyPlot.xlabel("Time (s)")
 PyPlot.ylabel("Lead-Lag Stress (MPa)")
 PyPlot.xlim([0,SNL34m_5_4_LeadLagStress[end,1]])
 PyPlot.legend(loc = (0.06,1.0),ncol=2)
-PyPlot.savefig("$(path)/figs/34m_fig5_4_NormalOperation_LeadLag_Blade2Way.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_fig5_4_NormalOperation_LeadLag_Blade2Way.pdf",transparent = true)
 
 exp_std_lag = Statistics.std(SNL34m_5_4_LeadLagStress[:,2])
 println("exp_std_lag $exp_std_lag")
@@ -471,7 +464,7 @@ PyPlot.xlabel("Time (s)")
 PyPlot.xlim([0,100])
 PyPlot.ylabel("Torque (kN-m)")
 PyPlot.legend()#loc = (0.06,1.0),ncol=2)
-PyPlot.savefig("$(path)/figs/34m_fig5_32Way.pdf",transparent = true)
+PyPlot.savefig("$(output_dir)/figs/34m_fig5_32Way.pdf",transparent = true)
 
 # #Extract and Plot Frequency - Amplitude
 
@@ -555,7 +548,7 @@ nothing
 
 # @profview runprofilefunction()
 
-println("Saving VTK time domain files")
+println("Preparing VTK time-domain fields")
 userPointNames=["EA","EIyy","EIzz","e_x","e_y","e_z","k_x","k_y","k_z","Fx_Reaction","Fy_Reaction","Fz_Reaction","Mx_Reaction","My_Reaction","Mz_Reaction"]#,"Fx","Fy","Fz","Mx","My","Mz"]
 # userPointData[iname,it,ipt] = Float64
 
@@ -613,5 +606,5 @@ for it = 1:length(t)
 end
 
 azi=aziHist#./aziHist*1e-6
-VTKsaveName = "$path/vtk/SNL34mVAWTNormalOperation"
+VTKsaveName = "$output_dir/vtk/SNL34mVAWTNormalOperation"
 # OWENS.OWENSFEA_VTK(VTKsaveName,t,uHist,system,assembly,sections;scaling=1,azi,userPointNames,userPointData)
