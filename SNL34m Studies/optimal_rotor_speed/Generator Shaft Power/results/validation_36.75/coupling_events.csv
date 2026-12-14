@@ -1,0 +1,2 @@
+case,time_s,min_bin,max_bin,min_torque_kNm,max_torque_kNm,swing_kNm,min_step,max_step
+reference,249.05,4574.999999712025,4575.000019158178,-6.759972959665599,13.159578007198869,19.919550966864467,4576.0,4577.0

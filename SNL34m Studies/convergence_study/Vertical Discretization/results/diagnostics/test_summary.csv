@@ -1,0 +1,2 @@
+slices,nbelem,actual_elements,mean_power_kW,raw_Fx_1P_N,node_Fx_1P_N,raw_My_1P_Nm,node_My_1P_Nm,Fx_difference_rms_N,My_difference_rms_Nm,kappa92p5_std_micro_per_m,kappa92p5_1P_micro_per_m,max_angle_gap_rad
+35,60,62,154.83322365140165,49318.50009271799,49309.33392809581,1011585.9685196162,1011372.3189805181,13.840256181968725,255.62028555336872,1070.426568897077,1336.8919804711666,0.0
