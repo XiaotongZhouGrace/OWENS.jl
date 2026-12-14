@@ -7,6 +7,10 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import MaxNLocator
 import numpy as np
@@ -82,9 +86,7 @@ def plot_comparison(summaries, output):
     """Save the annotated four-panel comparison at 600 dpi."""
     ink = "#171717"
     plt.rcParams.update({
-        "font.family": "serif",
-        "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
-        "mathtext.fontset": "stix",
+
         "font.size": 9,
         "text.color": ink,
         "axes.labelcolor": ink,

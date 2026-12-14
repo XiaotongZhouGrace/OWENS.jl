@@ -5,6 +5,10 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 from scipy.interpolate import interp1d
 
 root = Path(__file__).resolve().parents[1]/'results'/'diagnostics'
@@ -13,7 +17,7 @@ cases = [(35,60)] if test else [(35,60),(70,60),(140,60),(70,120),(140,120)]
 angles = np.arange(360)
 stations = np.array([5,10,25,50,75,90,92.5,95])/100
 colors = ['#0072B2','#D55E00','#009973','#D55E00','#009973']
-plt.rcParams.update({'font.family':'serif','font.size':10,'axes.spines.top':False,'axes.spines.right':False})
+plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
 fig, axes = plt.subplots(2,2,figsize=(9,7),layout='constrained')
 summary, spatial, profiles, cycles = [],[],[],[]
 def save(name,header,rows):

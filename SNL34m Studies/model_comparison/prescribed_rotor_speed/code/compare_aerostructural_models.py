@@ -6,6 +6,10 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 from matplotlib.lines import Line2D
 import numpy as np
 
@@ -220,8 +224,7 @@ def main():
                 writer.writerow([structure, aero, FIRST_TURN + 1, LAST_TURN,
                                  *values[row, column, :3], fit_warnings[row, column], *values[row, column, 4:]])
 
-    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"],
-                         "font.size": 9, "axes.titlesize": 10, "pdf.fonttype": 42})
+    plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "pdf.fonttype": 42})
     fig, axes = plt.subplots(1, 2, figsize=(190 / 25.4, 98 / 25.4))
     fig.subplots_adjust(left=0.11, right=0.89, top=0.85, bottom=0.18, wspace=0.55)
     draw_panel(fig, axes[0], values[:, :, 0], "(a) Mean rotor aerodynamic power", "kW", "Blues", 1)

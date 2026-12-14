@@ -5,6 +5,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 out=Path(__file__).resolve().parents[1]/"results"/"validation_36.75"
 def save(name,rows):
     with (out/name).open("w",newline="") as f:
@@ -54,7 +58,7 @@ def analyze(case,bins,dt):
 if __name__=="__main__":
     configs=[("reference",30,0.05),("A",30,0.025),("B",60,0.025)]
     rows,events,means=[],[],[]
-    plt.rcParams.update({"font.family":"DejaVu Serif","font.size":10,"axes.spines.top":False,"axes.spines.right":False})
+    plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":False})
     fig,ax=plt.subplots(2,1,figsize=(7.4,5.8),layout="constrained")
     for cfg,col in zip(configs,["#C64E12","#1266a3","#009675"]):
         case,bins,dt=cfg

@@ -4,6 +4,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 
 out = Path(__file__).resolve().parents[1] / "results"
 rows = []
@@ -43,7 +47,7 @@ with (out/"mechanical_summary.csv").open("w",newline="") as f:
     w=csv.DictWriter(f,fieldnames=rows[0].keys())
     w.writeheader()
     w.writerows(rows)
-plt.rcParams.update({"font.family":"DejaVu Serif","font.size":10,
+plt.rcParams.update({"font.size":10,
                      "axes.spines.top":False,"axes.spines.right":False})
 fig,ax=plt.subplots(figsize=(6.1,3.5),layout="constrained")
 r=np.array([v["target_rpm"] for v in rows])

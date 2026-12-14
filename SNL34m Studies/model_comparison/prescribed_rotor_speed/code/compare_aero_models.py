@@ -8,6 +8,10 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 import numpy as np
 from PIL import Image
 
@@ -54,8 +58,6 @@ def main():
         raise ValueError("The runs do not share a complete revolution after startup")
 
     plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
         "font.size": 9,
         "axes.labelsize": 10,
         "axes.linewidth": 0.7,

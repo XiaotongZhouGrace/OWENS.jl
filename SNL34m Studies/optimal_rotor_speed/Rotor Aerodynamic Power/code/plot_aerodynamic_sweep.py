@@ -4,6 +4,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 
 out = Path(__file__).resolve().parents[1] / "results"
 data = np.genfromtxt(out / "aerodynamic_sweep.csv", names=True, delimiter=",")
@@ -13,7 +17,7 @@ assert np.all(data["wind_m_s"] == 10)
 assert np.allclose(power, data["aero_torque_kNm"] * rpm * np.pi / 30)
 peak = power.argmax()
 print(data[peak])
-plt.rcParams.update({"font.family":"DejaVu Serif", "font.size":10,
+plt.rcParams.update({"font.size":10,
                      "axes.spines.top":False, "axes.spines.right":False})
 fig, ax = plt.subplots(figsize=(5.3,3.35),layout="constrained")
 ax.plot(rpm, power, "o-", color="#166899", lw=1.45, ms=2.6)

@@ -11,3 +11,13 @@ Both powers increase through 38 rpm. There is no interior maximum. Under a full-
 Generator torque times generator speed exceeds the reported aerodynamic torque times rotor speed by 0.63–0.71 kW on average. Resolve the power balance before interpreting small gains or inferring electrical output. Equivalent ranges use m = 3 and 1 Hz for sensitivity only. Curvature is a local blade proxy, not fatigue damage.
 
 The sibling directories retain the earlier broad aerodynamic screening and coarse-grid validation data for reproducibility. Use results/power_summary.csv for the new paired comparison.
+
+## Constant-speed selection at 10 m/s
+
+![Shaft power and rotor speed margins](results/speed_selection.png)
+
+The objective is the highest mean generator shaft mechanical power over 34 complete turns among the nine sampled targets. The screening margin equals 38 rpm minus the maximum sampled rotor speed. The full-run screen includes startup. The final-minute screen tests how the selection changes when startup is excluded.
+
+At 37.50 rpm the mean is 216.270 kW and the full-run margin is +0.125 rpm. At 37.75 rpm the mean rises by 0.168 kW, but the margin falls to −0.162 rpm. The final-minute criterion alone selects 37.75 rpm. The 0.25 rpm spacing and discretization sensitivity preclude a claim of a unique continuous optimum. These margins do not establish an allowable modulation amplitude.
+
+Sandia reports the operating range in [34-m VAWT Testing Experiences](https://www.nrel.gov/docs/legosti/old/6877.pdf#page=182). [Loew and Bottasso (2022)](https://wes.copernicus.org/articles/7/1605/2022/) illustrate rotational-speed constraints in wind turbine control. Applying a strict upper bound to the entire 300 s record is a study assumption.

@@ -5,6 +5,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 out=Path(__file__).resolve().parents[1]/"results"
 def save(name,rows):
     with (out/name).open("w",newline="") as f:
@@ -68,7 +72,7 @@ if __name__=="__main__":
                           screening_limit_pct=limit,within_limit=e2<limit,trend=trend,
                           shrinking_change=abs(y-z)<abs(x-y)))
     save("changes.csv",tests)
-    plt.rcParams.update({"font.family":"DejaVu Serif","font.size":10,"axes.spines.top":False,"axes.spines.right":False})
+    plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":False})
     fig,ax=plt.subplots(figsize=(8,4.8),layout="constrained")
     for key,color,sym,lab in [("V1_V2_pct","#CA561C","o","V1 to V2"),("V2_V3_pct","#126694","s","V2 to V3")]:
         ax.scatter([max(r[key],1e-8) for r in tests],range(len(names)),color=color,marker=sym,label=lab,s=44)

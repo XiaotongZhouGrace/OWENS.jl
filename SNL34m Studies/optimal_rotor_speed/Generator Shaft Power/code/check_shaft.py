@@ -5,6 +5,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from study_typography import apply_typography
+apply_typography()
 out = Path(__file__).resolve().parents[1] / "results/diagnosis_37.5"
 def read(p):
     return np.genfromtxt(p/"baseline.csv", delimiter=",", names=True)
@@ -44,7 +48,7 @@ for end in (60,120,180,240,300):
         revolution_power_range_kW=np.ptp(pc[k-34:k])))
     print(np.round(list(rows[-1].values()),4))
 save("stability.csv",rows)
-plt.rcParams.update({"font.family":"DejaVu Serif","font.size":10,"axes.spines.top":False,"axes.spines.right":False})
+plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":False})
 fig,axes=plt.subplots(3,1,figsize=(7.4,7.5),layout="constrained")
 blue,red,green="#156295","#cf5316","#168573"
 startup=[]

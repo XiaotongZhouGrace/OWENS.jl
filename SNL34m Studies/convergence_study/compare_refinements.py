@@ -5,6 +5,10 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from study_typography import apply_typography
+apply_typography()
 from matplotlib.colors import LogNorm
 
 root=Path(__file__).resolve().parent
@@ -38,7 +42,7 @@ names=["Aerodynamic Power","Generator Shaft Power","Aerodynamic Torque","Torque 
        "Blade Curvature RMS","Peak Absolute Curvature","Curvature Fluctuation RMS","Shaft Power Fluctuation RMS",
        "Driveshaft Torque DEL","Equivalent Curvature Range"]
 vals=np.array([list(v.values())[2:] for v in results.values()])
-plt.rcParams.update({"font.family":"DejaVu Serif","font.size":10})
+plt.rcParams.update({"font.size":10})
 fig,ax=plt.subplots(figsize=(8.8,4.9),layout="constrained")
 norm=LogNorm(vmin=.001,vmax=max(2,vals.max()),clip=True)
 cmap=plt.get_cmap("Blues")
